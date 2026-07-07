@@ -1,0 +1,28 @@
+<div class="mec-card mec-card--courbure">
+  <div class="mec-card-head">
+    <strong>Courbures</strong>
+    {{#if courbure.has}}
+      <span class="mec-courbure-score">{{courbure.value}}</span>
+    {{else}}
+      <span class="mec-off">Absent</span>
+    {{/if}}
+  </div>
+
+  {{#if courbure.has}}
+    <div class="mec-meter mec-courbure-meter">
+      <div class="mec-meter-fill" style="width: {{courbure.barWidth}}%;"></div>
+    </div>
+
+    <div class="mec-card-actions">
+      <button type="button" title="Test de Courbure" data-action="courbure-roll" data-actor-id="{{actorData.id}}"><i class="fas fa-dice-d20"></i></button>
+      <button type="button" data-action="courbure-minus" data-actor-id="{{actorData.id}}">-1</button>
+      <button type="button" data-action="courbure-plus" data-actor-id="{{actorData.id}}">+1</button>
+      <button type="button" class="mec-danger-button" title="Supprimer Courbure" data-action="courbure-remove" data-actor-id="{{actorData.id}}"><i class="fas fa-times"></i></button>
+    </div>
+  {{else}}
+    <div class="mec-empty mec-compact-empty">Le personnage ne possède pas la condition.</div>
+    <div class="mec-card-actions">
+      <button type="button" data-action="courbure-add" data-actor-id="{{actorData.id}}">Ajouter</button>
+    </div>
+  {{/if}}
+</div>

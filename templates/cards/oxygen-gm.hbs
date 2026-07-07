@@ -1,0 +1,34 @@
+<div class="mec-card mec-card--oxygen {{oxygen.className}}">
+  <div class="mec-card-head">
+    <strong>Oxygène</strong>
+    <span class="mec-time">{{oxygen.time}}</span>
+  </div>
+
+  {{#if oxygen.hasEquipment}}
+    <div class="mec-card-sub">
+      {{oxygen.itemName}}
+      {{#if oxygen.multipleEquipment}}<span class="mec-warning-text"> — plusieurs armures oxygène équipées</span>{{/if}}
+    </div>
+
+    <div class="mec-meter">
+      <div class="mec-meter-fill" style="width: {{oxygen.barWidth}}%;"></div>
+    </div>
+
+    <div class="mec-card-meta">
+      <span>{{oxygen.percent}}%</span>
+      <span>O₂ : {{oxygen.currentUnits}} / <input data-feature-input data-action="oxygen-set-max" data-actor-id="{{actorData.id}}" type="number" min="0" step="1" value="{{oxygen.maxUnits}}"> unités</span>
+      <span class="{{#if oxygen.enabled}}mec-on{{else}}mec-off{{/if}}">
+        {{#if oxygen.critical}}CRITIQUE{{else}}{{#if oxygen.enabled}}Actif{{else}}Inactif{{/if}}{{/if}}
+      </span>
+    </div>
+
+    <div class="mec-card-actions">
+      <button type="button" data-action="oxygen-toggle" data-actor-id="{{actorData.id}}">⏻</button>
+      <button type="button" data-action="oxygen-fill" data-actor-id="{{actorData.id}}">Max</button>
+      <button type="button" data-action="oxygen-minus" data-actor-id="{{actorData.id}}">−10</button>
+      <button type="button" data-action="oxygen-plus" data-actor-id="{{actorData.id}}">+10</button>
+    </div>
+  {{else}}
+    <div class="mec-empty mec-compact-empty">Aucune armure équipée avec réserve O₂.</div>
+  {{/if}}
+</div>

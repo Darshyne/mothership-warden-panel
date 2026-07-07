@@ -1,0 +1,19 @@
+<div class="mec-card mec-card--custom-conditions mec-card--player">
+  <div class="mec-card-head">
+    <strong>Conditions</strong>
+    <span>{{customConditions.count}}</span>
+  </div>
+
+  {{#if customConditions.items.length}}
+    <div class="mec-condition-list">
+      {{#each customConditions.items}}
+        <button type="button" class="mec-condition-pill-player {{#if expired}}expired{{/if}}" title="Afficher la description" data-action="custom-condition-show" data-actor-id="{{../actorData.id}}" data-item-id="{{id}}">
+          <span class="mec-condition-name">{{name}}</span>
+          <span class="mec-condition-time">{{remaining}}{{#if isManual}} · feuille{{/if}}</span>
+        </button>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="mec-empty mec-compact-empty">Aucune condition personnalisée.</div>
+  {{/if}}
+</div>

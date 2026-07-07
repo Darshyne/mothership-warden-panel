@@ -1,0 +1,16 @@
+{{#if environment.length}}
+  <div class="mec-environment-strip" data-environment-strip>
+    {{#each environment}}
+      <button type="button"
+              class="mec-environment-button {{#if active}}active{{else}}inactive{{/if}}"
+              title="{{name}}"
+              data-action="environment-toggle"
+              data-environment-id="{{id}}">
+        <i class="{{icon}}"></i>
+        {{#if hasTimer}}
+          <span>{{remaining}}</span>
+        {{/if}}
+      </button>
+    {{/each}}
+  </div>
+{{/if}}

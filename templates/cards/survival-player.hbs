@@ -1,0 +1,16 @@
+<div class="mec-card mec-card--survival mec-card--player">
+  <div class="mec-card-head">
+    <strong>Survie</strong>
+    {{#if survival.hungry}}<span class="mec-vital-critical">Affamé</span>{{else}}<span>OK</span>{{/if}}
+  </div>
+
+  <div class="mec-survival-lines">
+    <div class="mec-survival-line {{#if survival.food.expired}}expired{{/if}}">
+      <span title="Nourriture"><i class="fas fa-utensils"></i> {{survival.food.remaining}}</span>
+    </div>
+
+    <div class="mec-survival-line {{#if survival.water.expired}}expired{{/if}}">
+      <span title="Eau"><i class="fas fa-tint"></i> {{survival.water.remaining}}</span>
+    </div>
+  </div>
+</div>

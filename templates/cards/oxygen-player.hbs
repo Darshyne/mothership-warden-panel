@@ -1,0 +1,28 @@
+<div class="mec-card mec-card--oxygen mec-card--player mec-card--oxygen-player-compact {{oxygen.className}}">
+  <div class="mec-card-head">
+    <strong>Oxygène</strong>
+    <span class="mec-time">{{oxygen.time}}</span>
+  </div>
+
+  {{#if oxygen.hasEquipment}}
+    <div class="mec-card-sub">{{oxygen.itemName}}</div>
+
+    <div class="mec-meter mec-player-meter">
+      <div class="mec-meter-fill" style="width: {{oxygen.barWidth}}%;"></div>
+    </div>
+
+    <div class="mec-player-status mec-player-status-compact">
+      <span><strong>{{oxygen.percent}}%</strong></span>
+      <span>O₂ : {{oxygen.currentUnits}} / {{oxygen.maxUnits}}</span>
+      <span class="{{#if oxygen.enabled}}mec-on{{else}}mec-off{{/if}}">
+        {{#if oxygen.critical}}
+          CRITIQUE
+        {{else}}
+          {{#if oxygen.enabled}}Actif{{else}}Inactif{{/if}}
+        {{/if}}
+      </span>
+    </div>
+  {{else}}
+    <div class="mec-empty">Aucune armure équipée avec une réserve d’oxygène.</div>
+  {{/if}}
+</div>

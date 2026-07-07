@@ -1,0 +1,67 @@
+<form class="mwp-environment-config-form">
+  <p class="notes">
+    Configure les conditions affichées dans la colonne d’icônes du tiroir.
+    Le timer peut être vide, fixe (<code>10 minutes</code>, <code>2h</code>) ou aléatoire (<code>1d6 minutes</code>).
+  </p>
+
+  <div class="mwp-env-config-actions">
+    <button type="button" data-action="environment-add-custom">
+      <i class="fas fa-plus"></i> Ajouter personnalisé
+    </button>
+    <button type="button" data-action="environment-reset-defaults">
+      <i class="fas fa-undo"></i> Réinitialiser
+    </button>
+  </div>
+
+  <div class="mwp-env-config-list">
+    {{#each environments}}
+      <fieldset class="mwp-env-config-row">
+        <legend>
+          <i class="{{icon}}"></i>
+          {{name}}
+        </legend>
+
+        <div class="form-group">
+          <label>Visible</label>
+          <input type="checkbox" name="environments.{{id}}.visible" {{#if visible}}checked{{/if}}>
+        </div>
+
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" name="environments.{{id}}.name" value="{{name}}">
+        </div>
+
+        <div class="form-group">
+          <label>Icône Font Awesome</label>
+          <input type="text" name="environments.{{id}}.icon" value="{{icon}}" placeholder="fas fa-radiation">
+        </div>
+
+        <div class="form-group">
+          <label>Timer</label>
+          <input type="text" name="environments.{{id}}.timerFormula" value="{{timerFormula}}" placeholder="ex. 10 minutes, 1d6 minutes, 2h">
+        </div>
+
+        <div class="form-group">
+          <label>Overlay vidéo</label>
+          <input type="text" name="environments.{{id}}.videoOverlay" value="{{videoOverlay}}" placeholder="modules/mon-pack/overlays/radiation.webm">
+        </div>
+
+        <div class="form-group">
+          <label>Opacité overlay (%)</label>
+          <input type="number" name="environments.{{id}}.videoOpacity" value="{{videoOpacity}}" min="0" max="100" step="5" placeholder="70">
+        </div>
+
+        <div class="form-group stacked">
+          <label>Description</label>
+          <textarea name="environments.{{id}}.description" rows="2">{{description}}</textarea>
+        </div>
+      </fieldset>
+    {{/each}}
+  </div>
+
+  <footer class="sheet-footer flexrow">
+    <button type="submit">
+      <i class="fas fa-save"></i> Sauvegarder
+    </button>
+  </footer>
+</form>

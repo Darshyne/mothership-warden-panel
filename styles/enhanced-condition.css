@@ -1,0 +1,2777 @@
+.mothership-enhanced-condition .window-content {
+  background: #050607;
+  color: #f4f7ff;
+  font-family: "Roboto Condensed", "Arial", sans-serif;
+}
+
+.mec-panel {
+  background: #050607;
+  color: #f4f7ff;
+  padding: 12px;
+}
+
+.mec-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.mec-header h2 {
+  margin: 0;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mec-header p {
+  margin: 4px 0 0;
+  color: #70bfff;
+  font-size: 0.9em;
+}
+
+.mec-empty {
+  padding: 10px;
+  text-align: center;
+  color: #ffca70;
+  border: 1px dashed rgba(255,255,255,0.25);
+  border-radius: 6px;
+}
+
+.mec-compact-empty {
+  font-size: 0.86em;
+  padding: 6px;
+}
+
+.mec-character-block,
+.mec-player-shell {
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+  background: #070a0e;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.mec-character-header,
+.mec-player-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.mec-character-header h3,
+.mec-player-header h3 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.mec-character-header span {
+  color: #b8c0cc;
+  font-size: 0.82em;
+}
+
+.mec-portrait {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.mec-player-portrait {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.mec-card-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.mec-card {
+  background: #090d11;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.mec-card--player {
+  text-align: center;
+  padding: 12px;
+}
+
+.mec-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.mec-card-head strong {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.mec-card-head span,
+.mec-card-sub {
+  color: #b8c0cc;
+  font-size: 0.86em;
+}
+
+.mec-card-sub {
+  margin-bottom: 6px;
+}
+
+.mec-card-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.mec-panel button {
+  background: #111820;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+  font-size: 0.82em;
+  line-height: 1.1;
+  min-height: 22px;
+}
+
+.mec-panel button:hover {
+  background: #1d2a36;
+  box-shadow: 0 0 6px rgba(88, 198, 255, 0.45);
+}
+
+.mec-danger-button:hover {
+  background: #3a0c0c !important;
+  box-shadow: 0 0 6px rgba(255, 32, 32, 0.65) !important;
+}
+
+.mec-time {
+  font-family: monospace;
+  color: #ffffff !important;
+  font-size: 1.08em !important;
+}
+
+.mec-meter {
+  width: 100%;
+  height: 16px;
+  background: #111;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mec-player-meter {
+  height: 24px;
+  margin: 14px 0;
+}
+
+.mec-meter-fill {
+  height: 100%;
+  transition: width 0.35s linear;
+}
+
+.mec-card--oxygen .mec-meter-fill {
+  background: #1597ff;
+}
+
+.mec-card--oxygen.danger .mec-meter-fill {
+  background: #d31515;
+  animation: mecBlink 0.75s infinite alternate;
+}
+
+.mec-card--oxygen.critical .mec-meter-fill {
+  background: #ff0000;
+  animation: mecCriticalBlink 0.35s infinite alternate;
+}
+
+.mec-card--courbure .mec-meter-fill {
+  background: linear-gradient(90deg, #6c4cff, #c92cff);
+}
+
+.mec-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: #b8c0cc;
+  font-size: 0.86em;
+}
+
+.mec-card-meta input {
+  width: 50px;
+  background: #020304;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+}
+
+.mec-on {
+  color: #70ff9a !important;
+}
+
+.mec-off {
+  color: #ffca70 !important;
+}
+
+.mec-warning-text {
+  color: #ffca70;
+}
+
+.mec-big-time {
+  font-family: monospace;
+  font-size: 3em;
+  line-height: 1;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.mec-player-status {
+  display: grid;
+  gap: 5px;
+  color: #dce6f2;
+}
+
+.mec-courbure-score {
+  color: #d7c5ff !important;
+  font-family: monospace;
+  font-size: 1.05em !important;
+}
+
+.mec-player-roll {
+  margin-top: 10px;
+}
+
+.mec-chat-alert {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #050607;
+  color: #ffffff;
+  border: 1px solid #1597ff;
+}
+
+.mec-chat-alert.mec-warning {
+  border-color: #ffca70;
+}
+
+.mec-chat-alert.mec-critical,
+.mec-chat-alert.mec-zero {
+  border-color: #ff2020;
+}
+
+.mec-chat-alert.mec-courbure {
+  border-color: #9d6cff;
+}
+
+@keyframes mecBlink {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+@keyframes mecCriticalBlink {
+  from { opacity: 1; box-shadow: 0 0 10px #ff0000; }
+  to { opacity: 0.15; box-shadow: 0 0 2px #ff0000; }
+}
+
+
+/* v0.2.1 — UI MJ compacte */
+.mec-gm .mec-character-block {
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.mec-gm .mec-character-header {
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.mec-gm .mec-portrait {
+  width: 34px;
+  height: 34px;
+}
+
+.mec-gm .mec-character-header h3 {
+  font-size: 1.05em;
+}
+
+.mec-gm .mec-character-header span {
+  display: none;
+}
+
+.mec-gm .mec-card-stack {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px;
+}
+
+.mec-gm .mec-card {
+  padding: 7px;
+}
+
+.mec-gm .mec-card-head {
+  margin-bottom: 4px;
+}
+
+.mec-gm .mec-card-head strong {
+  font-size: 0.9em;
+}
+
+.mec-gm .mec-card-sub {
+  font-size: 0.78em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mec-gm .mec-meter {
+  height: 12px;
+}
+
+.mec-gm .mec-card-meta {
+  font-size: 0.78em;
+  gap: 5px;
+  align-items: center;
+}
+
+.mec-gm .mec-card-meta input {
+  width: 42px;
+  height: 20px;
+  padding: 0 3px;
+  font-size: 0.9em;
+}
+
+.mec-gm .mec-card-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.mec-gm .mec-card-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px 4px;
+  min-height: 20px;
+  font-size: 0.76em;
+  line-height: 1;
+}
+
+.mec-gm .mec-card--courbure .mec-card-actions button {
+  flex: 0 0 auto;
+  min-width: 34px;
+}
+
+.mec-gm .mec-card--courbure .mec-card-actions button[data-action="courbure-add"] {
+  flex: 1 1 auto;
+}
+
+.mec-gm .mec-compact-empty {
+  padding: 5px;
+  font-size: 0.75em;
+}
+
+.mec-gm .mec-time,
+.mec-gm .mec-courbure-score {
+  font-size: 0.9em !important;
+}
+
+
+/* v0.2.2 — correction débordement boutons Courbures */
+.mec-gm .mec-card--courbure {
+  overflow: hidden;
+}
+
+.mec-gm .mec-card--courbure .mec-card-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.mec-gm .mec-card--courbure .mec-card-actions button {
+  min-width: 0 !important;
+  width: 100%;
+  padding-left: 2px;
+  padding-right: 2px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.mec-gm .mec-card--courbure .mec-card-actions button[data-action="courbure-add"] {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.mec-gm .mec-card-stack {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+
+/* v0.3.0 — santé / blessures / stress dans l'en-tête */
+.mec-character-title,
+.mec-player-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mec-character-title h3,
+.mec-player-title h3 {
+  margin: 0;
+}
+
+.mec-vitals-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 0.92em;
+  line-height: 1;
+}
+
+.mec-gm .mec-vitals-inline {
+  font-size: 0.86em;
+}
+
+.mec-vitals-inline span {
+  white-space: nowrap;
+}
+
+.mec-vitals-inline i {
+  opacity: 0.9;
+  margin-right: 3px;
+}
+
+.mec-vital-critical {
+  color: #ff3030 !important;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.45);
+}
+
+.mec-open-actor {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mec-open-actor:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 8px rgba(88, 198, 255, 0.55);
+}
+
+.mec-player-title {
+  justify-content: center;
+}
+
+.mec-player-header {
+  justify-content: center;
+}
+
+
+/* v0.3.1 — correction affichage santé/blessures/stress côté MJ
+   La v0.2.1 masquait tous les spans de l'en-tête MJ ; on réaffiche explicitement les stats vitales. */
+.mec-gm .mec-character-header .mec-vitals-inline,
+.mec-gm .mec-character-header .mec-vitals-inline span {
+  display: flex !important;
+}
+
+.mec-gm .mec-character-header .mec-vitals-inline {
+  align-items: center;
+}
+
+.mec-gm .mec-character-header .mec-vitals-inline span {
+  align-items: center;
+  gap: 3px;
+}
+
+.mec-gm .mec-character-title {
+  width: 100%;
+}
+
+
+/* v0.3.2 — icônes vitales cliquables */
+.mec-vital-icon {
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  transition: background 0.12s ease, transform 0.12s ease, color 0.12s ease;
+}
+
+.mec-vital-icon:hover {
+  background: rgba(255,255,255,0.12);
+  transform: scale(1.12);
+  color: #70bfff;
+}
+
+.mec-vital-critical .mec-vital-icon:hover {
+  color: #ff8080;
+}
+
+
+/* v0.3.4 — fenêtre joueur plus compacte */
+.mec-player-shell {
+  padding: 10px;
+}
+
+.mec-player-header {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.mec-player-portrait {
+  width: 58px;
+  height: 58px;
+  border-radius: 9px;
+}
+
+.mec-player-title h3 {
+  font-size: 1.08em;
+}
+
+.mec-vitals-player {
+  font-size: 0.88em;
+  gap: 8px;
+}
+
+.mec-card--player {
+  text-align: left;
+  padding: 9px;
+}
+
+.mec-card--player .mec-card-head {
+  margin-bottom: 4px;
+}
+
+.mec-card--player .mec-card-head strong {
+  font-size: 0.95em;
+}
+
+.mec-card--oxygen-player-compact .mec-card-sub {
+  text-align: center;
+  margin: 2px 0 6px;
+}
+
+.mec-card--oxygen-player-compact .mec-time {
+  font-size: 1.05em !important;
+}
+
+.mec-card--oxygen-player-compact .mec-player-meter {
+  height: 16px;
+  margin: 6px 0;
+}
+
+.mec-player-status-compact {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.mec-player-status-compact span {
+  white-space: nowrap;
+}
+
+.mec-big-time {
+  font-size: 2em;
+  margin: 4px 0;
+}
+
+.mec-card--courbure.mec-card--player .mec-meter {
+  height: 14px;
+}
+
+.mec-card--courbure.mec-card--player .mec-player-roll {
+  width: 100%;
+  margin-top: 7px;
+}
+
+
+/* v0.4.0 — conditions personnalisées */
+.mec-card--custom-conditions .mec-card-head { align-items: center; }
+.mec-icon-button { flex: 0 0 auto; width: 26px; min-width: 26px !important; }
+.mec-condition-list { display: grid; gap: 4px; }
+.mec-condition-pill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px 28px;
+  gap: 4px;
+  align-items: center;
+}
+.mec-condition-main,
+.mec-condition-pill-player {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.mec-condition-pill-player { align-items: center; }
+.mec-condition-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mec-condition-time {
+  color: #70bfff;
+  white-space: nowrap;
+  font-family: monospace;
+}
+.mec-condition-pill.expired .mec-condition-time,
+.mec-condition-pill-player.expired .mec-condition-time { color: #ff3030; }
+.mec-chat-alert.mec-custom-condition { border-color: #70bfff; }
+.mec-condition-form .mec-duration-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mec-condition-form textarea { min-height: 120px; }
+
+
+/* v0.4.3 — synchronisation conditions ajoutées à la main */
+.mec-card--custom-conditions .mec-condition-time {
+  opacity: 0.95;
+}
+
+
+/* v0.4.4 — sélection compendium / permanent */
+.mec-condition-form .notes {
+  font-size: 0.85em;
+  opacity: 0.8;
+  margin: 4px 0 0;
+}
+
+.mec-condition-form select,
+.mec-condition-form input,
+.mec-condition-form textarea {
+  width: 100%;
+}
+
+
+/* v0.4.6 — suppression de l'en-tête interne redondant */
+.mec-panel {
+  padding-top: 10px;
+}
+
+
+/* v0.5.0 — survie nourriture / eau */
+.mec-card--survival .mec-card-head {
+  align-items: center;
+}
+
+.mec-survival-lines {
+  display: grid;
+  gap: 5px;
+}
+
+.mec-survival-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  color: #ffffff;
+  font-family: monospace;
+}
+
+.mec-card--player .mec-survival-line {
+  grid-template-columns: 1fr;
+  text-align: center;
+}
+
+.mec-survival-line i {
+  margin-right: 4px;
+}
+
+.mec-survival-line.expired {
+  color: #ff3030;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.35);
+}
+
+.mec-survival-alert {
+  border-color: #ffca70;
+}
+
+
+/* v0.5.1 — filtres d'affichage MJ */
+.mec-gm-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  background: #070a0e;
+}
+
+.mec-gm-filter-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: #dce6f2;
+  font-size: 0.86em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mec-gm-filter-bar input[type="checkbox"] {
+  margin: 0;
+  width: 13px;
+  height: 13px;
+}
+
+
+/* v0.6.0 — panneau MJ docké à gauche */
+.mec-gm-docked-window {
+  border-radius: 0 !important;
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.65) !important;
+}
+
+.mec-gm-docked-window .window-header {
+  border-radius: 0 !important;
+}
+
+.mec-gm-docked-window .window-content {
+  padding: 0;
+}
+
+.mec-gm-docked-window .mec-panel {
+  min-height: 100%;
+  padding: 8px;
+}
+
+.mec-gm-docked-window .mec-gm-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-bottom: 8px;
+}
+
+.mec-gm-docked-window .mec-card-stack {
+  grid-template-columns: 1fr;
+}
+
+.mec-gm-docked-window .mec-character-block {
+  margin-bottom: 8px;
+}
+
+.mec-gm-docked-window .mec-character-header {
+  align-items: center;
+}
+
+.mec-gm-docked-window .mec-character-title {
+  gap: 6px;
+}
+
+.mec-gm-docked-window .mec-vitals-inline {
+  gap: 7px;
+  font-size: 0.8em;
+}
+
+.mec-gm-docked-window .mec-card {
+  padding: 7px;
+}
+
+.mec-gm-docked-window .mec-card-actions button {
+  min-height: 19px;
+}
+
+.mec-gm-docked-window .mec-condition-pill {
+  grid-template-columns: minmax(0, 1fr) 24px 24px;
+}
+
+.mec-gm-docked-window .mec-icon-button {
+  width: 24px;
+  min-width: 24px !important;
+}
+
+
+/* v0.6.1 — vrai tiroir latéral MJ, hors système de fenêtres Foundry */
+.mec-vitals-tray {
+  position: fixed;
+  top: 34px;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  width: 390px;
+  pointer-events: none;
+  transition: transform 0.18s ease;
+  font-family: "Roboto Condensed", "Arial", sans-serif;
+}
+
+.mec-vitals-tray.collapsed {
+  transform: translateX(-390px);
+}
+
+.mec-vitals-tray.expanded {
+  transform: translateX(0);
+}
+
+.mec-vitals-tray-panel {
+  position: absolute;
+  inset: 0;
+  width: 390px;
+  background: #050607;
+  border-right: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mec-vitals-tray-handle {
+  position: absolute;
+  top: 72px;
+  right: -30px;
+  width: 30px;
+  height: 86px;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-left: none;
+  background: #090d11;
+  color: #ffffff;
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.55);
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mec-vitals-tray-handle:hover {
+  background: #111820;
+  color: #70bfff;
+}
+
+.mec-vitals-tray-title {
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 8px;
+  background: #090d11;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85em;
+}
+
+.mec-vitals-tray-close {
+  width: 24px;
+  height: 24px;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border-radius: 4px;
+}
+
+.mec-vitals-tray-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.mec-vitals-tray .mec-panel {
+  min-height: 100%;
+  padding: 8px;
+}
+
+.mec-vitals-tray .mec-gm-filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin-bottom: 8px;
+}
+
+.mec-vitals-tray .mec-card-stack {
+  grid-template-columns: 1fr;
+}
+
+.mec-vitals-tray .mec-character-block {
+  margin-bottom: 8px;
+}
+
+.mec-vitals-tray .mec-character-header {
+  align-items: center;
+}
+
+.mec-vitals-tray .mec-character-title {
+  gap: 6px;
+}
+
+.mec-vitals-tray .mec-vitals-inline {
+  gap: 7px;
+  font-size: 0.8em;
+}
+
+.mec-vitals-tray .mec-card {
+  padding: 7px;
+}
+
+.mec-vitals-tray .mec-card-actions button {
+  min-height: 19px;
+}
+
+.mec-vitals-tray .mec-condition-pill {
+  grid-template-columns: minmax(0, 1fr) 24px 24px;
+}
+
+.mec-vitals-tray .mec-icon-button {
+  width: 24px;
+  min-width: 24px !important;
+}
+
+
+/* v0.6.3 — décalage de la barre d'outils gauche Foundry quand le tray MJ est actif */
+body.mec-vitals-tray-enabled #ui-left-column-1 {
+  margin-left: 40px;
+}
+
+/* Compatibilité avec d'autres modules ou variantes d'UI Foundry */
+body.mec-vitals-tray-enabled #ui-left {
+  margin-left: 40px;
+}
+
+
+/* v0.6.4 — fenêtre joueur sans Application V1 */
+.mec-player-window {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 72px);
+  background: #050607;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+  color: #f4f7ff;
+  overflow: hidden;
+}
+
+.mec-player-window-header {
+  height: 30px;
+  padding: 0 8px;
+  background: #090d11;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.82em;
+  cursor: move;
+  user-select: none;
+}
+
+.mec-player-window-close {
+  width: 24px;
+  height: 24px;
+  min-height: 24px !important;
+  padding: 0 !important;
+}
+
+.mec-player-window-body {
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* v0.7.0 — Stimpack Overdose */
+.mec-card--stimpack-overdose {
+  border-color: rgba(255, 202, 112, 0.25);
+}
+
+.mec-card--stimpack-overdose.danger {
+  border-color: rgba(255, 80, 80, 0.45);
+}
+
+.mec-card--stimpack-overdose.critical {
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.22);
+}
+
+.mec-stimpack-line {
+  color: #dce6f2;
+  font-size: 0.86em;
+  margin-bottom: 5px;
+}
+
+.mec-stimpack-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 32px 32px;
+}
+
+.mec-stimpack-overdose-alert {
+  border-color: #ffca70;
+}
+
+.mec-stimpack-overdose-alert.mec-critical {
+  border-color: #ff3030;
+}
+
+
+/* v0.7.1 — filtres MJ plus compacts */
+.mec-gm-filter-bar {
+  gap: 6px;
+  padding: 5px 6px;
+}
+
+.mec-gm-filter-bar label {
+  font-size: 0.78em;
+  gap: 3px;
+}
+
+.mec-gm-filter-bar input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+}
+
+
+/* Integrated MOSH Loot Roller CSS */
+/* ============================================================
+   MOSH LOOT ROLLER v4 — CSS
+   Fenêtre 640px · items 58px · select lisible · verrou
+   ============================================================ */
+
+#mosh-loot-roller.app {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 0 60px rgba(0,0,0,0.95), 0 0 0 1px #1a1a1a;
+  color: #d0d0d0;
+}
+
+#mosh-loot-roller .window-header {
+  background: #000;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 8px 14px;
+}
+
+#mosh-loot-roller .window-title {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+#mosh-loot-roller .window-content {
+  padding: 0;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+/* ---------- Header ---------- */
+.mosh-loot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.mosh-loot-title {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #444;
+}
+
+.mosh-loot-tablename {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #777;
+  margin-top: 3px;
+}
+
+.mosh-loot-header-right { text-align: right; }
+
+.mosh-loot-status {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #cc3333;
+  animation: mosh-blink 1.2s step-end infinite;
+}
+.mosh-loot-status.done { color: #447744; animation: none; }
+
+@keyframes mosh-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ---------- Barre de scan ---------- */
+.mosh-scan-bar { height: 2px; background: #0f0f0f; overflow: hidden; }
+.mosh-scan-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #991111, #cc3333, #ff6666);
+  width: 0%;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px #cc3333;
+}
+
+/* ---------- Liste ---------- */
+.mosh-loot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #222 #0a0a0a;
+}
+.mosh-loot-list::-webkit-scrollbar       { width: 4px; }
+.mosh-loot-list::-webkit-scrollbar-track { background: #0a0a0a; }
+.mosh-loot-list::-webkit-scrollbar-thumb { background: #222; }
+
+/* ---------- Item — hauteur fixe 58px ---------- */
+.mosh-loot-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  height: 58px;
+  border-bottom: 1px solid #141414;
+  cursor: default;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.mosh-loot-item.revealed        { cursor: pointer; }
+.mosh-loot-item.revealed:not(.added):hover { background: #141414; }
+.mosh-loot-item.revealed:not(.added):hover .mosh-item-name { color: #fff; }
+.mosh-loot-item.added           { opacity: 0.3; cursor: default; pointer-events: none; }
+
+@keyframes mosh-reveal-flash {
+  0%   { background: #1a0a0a; }
+  40%  { background: #2a0808; }
+  100% { background: transparent; }
+}
+.mosh-loot-item.just-revealed { animation: mosh-reveal-flash 0.5s ease-out forwards; }
+
+/* Index */
+.mosh-item-index {
+  font-size: 11px;
+  color: #2d2d2d;
+  width: 24px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+/* Icône */
+.mosh-item-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #1e1e1e;
+  border-radius: 2px;
+  flex-shrink: 0;
+  object-fit: cover;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+.mosh-loot-item.crypted  .mosh-item-icon { filter: blur(3px) brightness(0.15) grayscale(100%); opacity: 0.4; }
+.mosh-loot-item.revealed .mosh-item-icon,
+.mosh-loot-item.added    .mosh-item-icon { filter: grayscale(40%) brightness(0.9); opacity: 1; }
+
+/* Nom */
+.mosh-item-name {
+  flex: 1;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: #c8c8c8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.1s;
+}
+.mosh-loot-item.crypted .mosh-item-name {
+  color: #3a1010;
+  letter-spacing: 0.12em;
+  animation: mosh-glitch-text 3s steps(1) infinite;
+}
+@keyframes mosh-glitch-text {
+  0%, 90%, 100% { opacity: 1; }
+  92%           { opacity: 0.3; }
+  94%           { opacity: 1; }
+  96%           { opacity: 0.5; }
+}
+
+/* Type */
+.mosh-item-type {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #333;
+  flex-shrink: 0;
+  transition: color 0.3s;
+}
+.mosh-loot-item.crypted .mosh-item-type { color: #1e1e1e; }
+
+/* Indicateurs */
+.mosh-item-check { font-size: 11px; color: #447744; flex-shrink: 0; display: none; }
+.mosh-loot-item.added .mosh-item-check { display: block; }
+
+.mosh-item-add { font-size: 11px; letter-spacing: 0.1em; color: #2a2a2a; flex-shrink: 0; transition: color 0.1s; }
+.mosh-loot-item.crypted  .mosh-item-add { visibility: hidden; }
+.mosh-loot-item.revealed:not(.added):hover .mosh-item-add { color: #cc3333; }
+
+/* ---------- Footer ---------- */
+.mosh-loot-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #181818;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mosh-loot-count { font-size: 11px; letter-spacing: 0.15em; color: #333; }
+.mosh-loot-count span { color: #777; }
+
+.mosh-btn-close {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid #222;
+  color: #555;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mosh-btn-close:hover { border-color: #cc3333; color: #cc3333; }
+
+/* ---------- Vide ---------- */
+.mosh-loot-empty {
+  padding: 44px 24px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: #2a2a2a;
+  text-transform: uppercase;
+}
+
+/* ---------- Scanlines ---------- */
+.mosh-loot-scanline {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  z-index: 100;
+  opacity: 0.35;
+}
+
+/* ============================================================
+   FENÊTRE D'ATTENTE JOUEUR
+   ============================================================ */
+
+#mosh-loot-wait.app {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 0 60px rgba(0,0,0,0.95);
+  color: #d0d0d0;
+}
+
+#mosh-loot-wait .window-header {
+  background: #000;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 8px 14px;
+}
+
+#mosh-loot-wait .window-title {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+#mosh-loot-wait .window-content {
+  padding: 0;
+  background: #0a0a0a;
+}
+
+.mosh-wait-icon {
+  font-size: 36px;
+  color: #cc3333;
+  margin-bottom: 14px;
+  animation: mosh-spin 2s linear infinite;
+}
+
+@keyframes mosh-spin {
+  0%   { transform: rotate(0deg);   opacity: 1; }
+  50%  { transform: rotate(180deg); opacity: 0.4; }
+  100% { transform: rotate(360deg); opacity: 1; }
+}
+
+.mosh-wait-text {
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+.mosh-wait-sub {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #444;
+  animation: mosh-blink 1.5s step-end infinite;
+}
+
+/* ============================================================
+   FENÊTRE VALIDATION GM
+   ============================================================ */
+
+#mosh-gm-validate.app {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 0 60px rgba(0,0,0,0.95);
+  color: #d0d0d0;
+}
+
+#mosh-gm-validate .window-header {
+  background: #000;
+  border-bottom: 1px solid #cc3333;
+  padding: 8px 14px;
+}
+
+#mosh-gm-validate .window-title {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #cc3333;
+}
+
+#mosh-gm-validate .window-content {
+  padding: 0 16px;
+  background: #0a0a0a;
+}
+
+.mosh-gm-validate-header {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 4px;
+}
+
+.mosh-gm-validate-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mosh-gm-validate-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #444;
+  text-transform: uppercase;
+}
+
+.mosh-gm-validate-name {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: #ccc;
+}
+
+/* Liste des items GM */
+.mosh-gm-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #222 #0a0a0a;
+}
+
+.mosh-gm-item-row {
+  border-bottom: 1px solid #141414;
+}
+
+.mosh-gm-item-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.mosh-gm-item-label:hover { background: #111; }
+
+.mosh-gm-item-check {
+  width: 14px;
+  height: 14px;
+  accent-color: #cc3333;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mosh-gm-item-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #222;
+  border-radius: 2px;
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: grayscale(40%);
+}
+
+.mosh-gm-item-name {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #c0c0c0;
+}
+
+/* Row décochée = grisée */
+.mosh-gm-item-row:has(.mosh-gm-item-check:not(:checked)) .mosh-gm-item-name {
+  color: #333;
+  text-decoration: line-through;
+}
+.mosh-gm-item-row:has(.mosh-gm-item-check:not(:checked)) .mosh-gm-item-icon {
+  filter: grayscale(100%) brightness(0.3);
+}
+
+/* Boutons Refuser / Accorder */
+.mosh-btn-deny,
+.mosh-btn-grant {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid;
+  padding: 7px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mosh-btn-deny  { border-color: #333; color: #555; }
+.mosh-btn-deny:hover  { border-color: #cc3333; color: #cc3333; }
+
+.mosh-btn-grant { border-color: #447744; color: #447744; }
+.mosh-btn-grant:hover { border-color: #88cc88; color: #88cc88; background: #0a1a0a; }
+
+/* ============================================================
+   DIALOG GM — config + verrou
+   ============================================================ */
+
+.mosh-gm-dialog {
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  background: #0a0a0a;
+  color: #c0c0c0;
+  padding: 16px 0 4px;
+}
+
+.mosh-gm-dialog label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* ── Select : texte lisible (fond clair, texte sombre) ── */
+.mosh-gm-dialog select {
+  width: 100%;
+  background: #e8e8e8;
+  color: #111;
+  border: 1px solid #444;
+  padding: 8px 10px;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.mosh-gm-dialog select:focus {
+  outline: none;
+  border-color: #cc3333;
+  background: #f0f0f0;
+}
+.mosh-gm-dialog select option {
+  background: #e8e8e8;
+  color: #111;
+  font-size: 13px;
+}
+
+/* ── Inputs texte ── */
+.mosh-gm-dialog input[type="text"] {
+  width: 100%;
+  background: #111;
+  color: #ccc;
+  border: 1px solid #2a2a2a;
+  padding: 8px 10px;
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  box-sizing: border-box;
+}
+.mosh-gm-dialog input[type="text"]:focus { outline: none; border-color: #cc3333; }
+
+.mosh-gm-row       { margin-bottom: 14px; }
+.mosh-gm-hint      { font-size: 10px; color: #444; letter-spacing: 0.1em; margin-top: 4px; }
+.mosh-gm-separator { border: none; border-top: 1px solid #1a1a1a; margin: 14px 0; }
+
+.mosh-gm-active {
+  padding: 10px;
+  background: #0e0e0e;
+  border: 1px solid #1e1e1e;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #447744;
+  line-height: 1.8;
+}
+.mosh-gm-active strong { color: #88cc88; }
+
+/* ── Radio solo / groupe dans la fenêtre de validation GM ── */
+
+.mosh-gm-broadcast-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 4px 14px;
+}
+
+.mosh-gm-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #666;
+  transition: color 0.1s;
+}
+
+.mosh-gm-radio-label:hover { color: #aaa; }
+
+.mosh-gm-radio-label input[type="radio"] {
+  accent-color: #cc3333;
+  width: 13px;
+  height: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mosh-gm-radio-label:has(input:checked) { color: #ccc; }
+
+/* Masquer le bouton refus en mode fouille GM solo (userId=null) */
+[data-gm-solo="true"] #mosh-deny {
+  display: none;
+}
+
+/* ── Barre de cooldown ── */
+
+.mosh-cooldown-bar-wrap {
+  height: 2px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.mosh-cooldown-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #441111, #cc3333);
+  box-shadow: 0 0 6px #cc3333;
+}
+
+/* Liste bloquée pendant cooldown */
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added) {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added):hover {
+  background: transparent;
+}
+
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added):hover .mosh-item-name {
+  color: #c8c8c8;
+}
+
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added) .mosh-item-add {
+  color: #222;
+}
+
+/* Flash "pris par un autre joueur" */
+@keyframes mosh-taken-flash {
+  0%   { background: #1a0505; }
+  50%  { background: #2d0808; }
+  100% { background: transparent; }
+}
+
+.mosh-loot-item.taken-by-other {
+  animation: mosh-taken-flash 0.8s ease-out forwards;
+}
+
+/* ── Barre de cooldown ── */
+.mosh-cooldown-bar-wrap { height: 2px; background: #0a0a0a; overflow: hidden; }
+.mosh-cooldown-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #441111, #cc3333); box-shadow: 0 0 6px #cc3333; }
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added) { cursor: not-allowed; opacity: 0.7; }
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added):hover { background: transparent; }
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added):hover .mosh-item-name { color: #c8c8c8; }
+.mosh-loot-list.mosh-cooldown-active .mosh-loot-item.revealed:not(.added) .mosh-item-add { color: #222; }
+@keyframes mosh-taken-flash { 0% { background: #1a0505; } 50% { background: #2d0808; } 100% { background: transparent; } }
+.mosh-loot-item.taken-by-other { animation: mosh-taken-flash 0.8s ease-out forwards; }
+
+/* ── Radio solo / groupe ── */
+.mosh-gm-broadcast-row { display: flex; flex-direction: column; gap: 6px; padding: 10px 4px 14px; }
+.mosh-gm-radio-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 11px; letter-spacing: 0.1em; color: #666; transition: color 0.1s; }
+.mosh-gm-radio-label:hover { color: #aaa; }
+.mosh-gm-radio-label input[type="radio"] { accent-color: #cc3333; width: 13px; height: 13px; cursor: pointer; flex-shrink: 0; }
+.mosh-gm-radio-label:has(input:checked) { color: #ccc; }
+[data-gm-solo="true"] #mosh-deny { display: none; }
+
+/* ── Bloc événement ── */
+.mosh-gm-event-box { margin: 10px 0 4px; padding: 10px 12px; background: #0d0d0d; border-left: 2px solid #cc3333; border-bottom: 1px solid #1a1a1a; }
+.mosh-gm-event-label { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #cc3333; margin-bottom: 5px; }
+.mosh-gm-event-text { font-size: 13px; letter-spacing: 0.04em; color: #bbb; line-height: 1.5; }
+
+
+/* v0.8.0 — Mothership Warden Panel / onglets tray */
+.mec-tray-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.mec-tray-tabs button {
+  min-height: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78em;
+  border-color: rgba(255,255,255,0.18);
+}
+
+.mec-tray-tabs button.active {
+  background: #1d2a36;
+  color: #70bfff;
+  box-shadow: inset 0 -2px 0 #70bfff;
+}
+
+.mec-loot-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.mec-loot-config-card {
+  background: #090d11;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.mec-loot-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mec-loot-section-head strong {
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mec-loot-form {
+  display: grid;
+  gap: 7px;
+}
+
+.mec-loot-form label {
+  display: grid;
+  gap: 3px;
+  color: #b8c0cc;
+  font-size: 0.82em;
+}
+
+.mec-loot-form select,
+.mec-loot-form input {
+  width: 100%;
+  background: #020304;
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 4px;
+  padding: 3px 5px;
+}
+
+.mec-loot-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.mec-loot-actions button {
+  min-width: 0;
+  font-size: 0.74em;
+  white-space: nowrap;
+}
+
+.mec-loot-status {
+  display: grid;
+  gap: 5px;
+  font-size: 0.82em;
+}
+
+.mec-loot-status div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 3px;
+}
+
+.mec-loot-status span {
+  color: #b8c0cc;
+}
+
+.mec-loot-status strong {
+  color: #ffffff;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mec-loot-hint {
+  color: #b8c0cc;
+  font-size: 0.82em;
+  margin: 0;
+}
+
+
+/* v0.8.4 — lisibilité des fenêtres MOSH Loot Roller */
+.mlr,
+.mlr *,
+.mlr-window,
+.mlr-window *,
+.mlr-loot-window,
+.mlr-loot-window *,
+.mlr-approval,
+.mlr-approval *,
+.mlr-config,
+.mlr-config *,
+.mlr-waiting,
+.mlr-waiting *,
+.mosh-loot,
+.mosh-loot *,
+.window-app .window-content [class*="loot"],
+.window-app .window-content [class*="loot"] * {
+  font-family: "Roboto Condensed", "Arial", sans-serif !important;
+  text-shadow: none !important;
+}
+
+.mlr,
+.mlr-window,
+.mlr-loot-window,
+.mlr-approval,
+.mlr-config,
+.mlr-waiting,
+.mosh-loot,
+.window-app .window-content [class*="loot"] {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em !important;
+  color: #f4f7ff !important;
+}
+
+.mlr h1,
+.mlr h2,
+.mlr h3,
+.mlr-title,
+.mlr-header,
+.mlr-window-title,
+.mlr-loot-title,
+.mosh-loot h1,
+.mosh-loot h2,
+.mosh-loot h3,
+.window-app .window-content [class*="loot"] h1,
+.window-app .window-content [class*="loot"] h2,
+.window-app .window-content [class*="loot"] h3 {
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.06em !important;
+  color: #ffffff !important;
+  text-transform: uppercase;
+}
+
+.mlr-item,
+.mlr-loot-item,
+.mlr-result,
+.mlr-row,
+.mlr-slot,
+.mlr-item-row,
+.mlr-item-name,
+.mlr-loot-name,
+.mlr-result-name,
+.mlr-name,
+.window-app .window-content [class*="loot"] .item,
+.window-app .window-content [class*="loot"] .row,
+.window-app .window-content [class*="loot"] .item-name {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  color: #ffffff !important;
+  letter-spacing: 0.01em !important;
+}
+
+.mlr-meta,
+.mlr-type,
+.mlr-count,
+.mlr-subtitle,
+.mlr-footer,
+.window-app .window-content [class*="loot"] .meta,
+.window-app .window-content [class*="loot"] .type {
+  font-size: 12px !important;
+  color: #b8c0cc !important;
+}
+
+.mlr button,
+.mlr-window button,
+.mlr-loot-window button,
+.mlr-approval button,
+.mlr-config button,
+.mlr-waiting button,
+.mosh-loot button {
+  font-size: 13px !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.03em !important;
+  color: #ffffff !important;
+}
+
+.mlr input,
+.mlr select,
+.mlr textarea,
+.mlr-config input,
+.mlr-config select,
+.mlr-config textarea,
+.mosh-loot input,
+.mosh-loot select,
+.mosh-loot textarea {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+  background: #050607 !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+}
+
+.mlr-glitch,
+.mlr-encrypted,
+.mlr-scrambled,
+[class*="glitch"],
+[class*="encrypted"],
+[class*="scrambled"] {
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.04em !important;
+  color: #b8c0cc !important;
+  opacity: 0.95 !important;
+}
+
+.mlr a,
+.mosh-loot a,
+.window-app .window-content [class*="loot"] a {
+  color: #70bfff !important;
+  font-weight: 600 !important;
+}
+
+
+/* v0.8.5 — fix drag fenêtre joueur */
+body.mec-dragging-player-window {
+  user-select: none;
+  cursor: move;
+}
+
+/* v0.8.5 — sélection Loot par boutons */
+.mec-loot-choice-block {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.mec-loot-choice-title {
+  color: #b8c0cc;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mec-loot-button-grid {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mec-loot-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mec-loot-choice-button {
+  min-width: 0;
+  min-height: 22px;
+  padding: 3px 5px !important;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-color: rgba(255,255,255,0.18) !important;
+}
+
+.mec-loot-preset-grid .mec-loot-choice-button {
+  text-align: center;
+}
+
+.mec-loot-choice-button.active {
+  background: #1d2a36 !important;
+  color: #70bfff !important;
+  border-color: rgba(112,191,255,0.65) !important;
+  box-shadow: inset 2px 0 0 #70bfff;
+}
+
+.mec-loot-actions-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+
+/* v0.8.6 — Tables rapides de loot */
+.mec-loot-drop-zone {
+  min-height: 48px;
+  border: 1px dashed rgba(112,191,255,0.45);
+  border-radius: 8px;
+  background: rgba(112,191,255,0.06);
+  color: #b8c0cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.mec-loot-drop-zone.dragover {
+  color: #70bfff;
+  border-color: rgba(112,191,255,0.9);
+  background: rgba(112,191,255,0.14);
+  box-shadow: inset 0 0 0 1px rgba(112,191,255,0.3);
+}
+
+.mec-loot-quick-list {
+  display: grid;
+  gap: 4px;
+}
+
+.mec-loot-quick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mec-loot-quick-roll {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.mec-loot-quick-roll span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mec-loot-quick-remove {
+  width: 28px;
+  min-width: 28px !important;
+  padding: 0 !important;
+}
+
+
+/* v0.9.0 — onglet Rencontres */
+.mec-tray-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mec-encounter-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.mec-encounter-drop-zone {
+  min-height: 54px;
+  border: 1px dashed rgba(186, 135, 255, 0.48);
+  border-radius: 8px;
+  background: rgba(186, 135, 255, 0.07);
+  color: #d2c2e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.mec-encounter-drop-zone.dragover {
+  color: #d7a7ff;
+  border-color: rgba(215, 167, 255, 0.95);
+  background: rgba(186, 135, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(215, 167, 255, 0.32);
+}
+
+.mec-encounter-table-list {
+  display: grid;
+  gap: 4px;
+}
+
+.mec-encounter-table-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  gap: 4px;
+  align-items: center;
+}
+
+.mec-encounter-table-row.selected .mec-encounter-select-button {
+  background: #241b33 !important;
+  color: #d7a7ff !important;
+  border-color: rgba(215,167,255,0.65) !important;
+  box-shadow: inset 2px 0 0 #d7a7ff;
+}
+
+.mec-encounter-roll-button,
+.mec-encounter-remove-button {
+  width: 28px;
+  min-width: 28px !important;
+  padding: 0 !important;
+}
+
+.mec-encounter-select-button {
+  min-width: 0;
+  text-align: left;
+}
+
+.mec-encounter-select-button span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mec-encounter-status {
+  display: grid;
+  gap: 5px;
+  font-size: 0.82em;
+  margin-bottom: 8px;
+}
+
+.mec-encounter-status div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 3px;
+}
+
+.mec-encounter-status span {
+  color: #b8c0cc;
+}
+
+.mec-encounter-status strong {
+  color: #ffffff;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mec-encounter-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.mec-encounter-actions button {
+  min-width: 0;
+  font-size: 0.74em;
+}
+
+.mec-encounter-alert {
+  border-color: #d7a7ff;
+}
+
+
+/* v0.9.1 — affichage clair des rencontres Gradient Descent */
+.mec-encounter-gd-summary {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.mec-encounter-gd-summary div {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+}
+
+.mec-encounter-gd-summary span {
+  color: #b8c0cc;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.82em;
+}
+
+.mec-encounter-gd-summary strong {
+  color: #ffffff;
+}
+
+.mec-encounter-gd-summary small {
+  grid-column: 2;
+  color: #d8dce4;
+  font-size: 0.86em;
+}
+
+.mec-encounter-gd-summary .mec-encounter-positive {
+  background: rgba(70, 145, 255, 0.22);
+  border-color: rgba(70, 145, 255, 0.55);
+}
+
+.mec-encounter-gd-summary .mec-encounter-negative {
+  background: rgba(255, 54, 54, 0.22);
+  border-color: rgba(255, 54, 54, 0.55);
+}
+
+.mec-encounter-extreme {
+  margin: 6px 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 202, 112, 0.65);
+  background: rgba(255, 202, 112, 0.16);
+  color: #ffca70;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+
+/* v0.9.4 — toggle switches et nettoyage UI */
+.mec-switch {
+  width: 42px;
+  min-width: 42px !important;
+  height: 22px;
+  min-height: 22px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.mec-switch-track {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 22px;
+  border-radius: 999px;
+  background: #4a1111;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.mec-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #f4f7ff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.55);
+  transition: transform 0.16s ease;
+}
+
+.mec-switch.active .mec-switch-track {
+  background: #12395a;
+  border-color: rgba(112,191,255,0.65);
+}
+
+.mec-switch.active .mec-switch-thumb {
+  transform: translateX(20px);
+}
+
+.mec-switch:hover .mec-switch-track {
+  filter: brightness(1.18);
+}
+
+.mec-loot-actions-single {
+  grid-template-columns: 1fr !important;
+}
+
+.mec-encounter-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* v0.9.5 — options Gradient Descent */
+.mec-encounter-mode-options {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.mec-encounter-mode-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.035);
+}
+
+.mec-encounter-mode-row strong {
+  display: block;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8em;
+}
+
+.mec-encounter-mode-row span {
+  display: block;
+  color: #b8c0cc;
+  font-size: 0.78em;
+  line-height: 1.25;
+}
+
+.mec-encounter-mode-row small {
+  display: block;
+  color: #ffca70;
+  font-size: 0.76em;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.mec-encounter-disadvantage {
+  margin: 6px 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 202, 112, 0.45);
+  background: rgba(255, 202, 112, 0.12);
+  color: #ffca70;
+  text-align: center;
+}
+
+
+/* v0.9.7 — timers personnalisés */
+.mec-custom-timer-list {
+  display: grid;
+  gap: 5px;
+}
+
+.mec-custom-timer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 24px 24px;
+  gap: 4px;
+  align-items: center;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.035);
+}
+
+.mec-custom-timer-row.expired {
+  border-color: rgba(255, 202, 112, 0.55);
+  background: rgba(255, 202, 112, 0.10);
+}
+
+.mec-custom-timer-main {
+  min-width: 0;
+}
+
+.mec-custom-timer-main strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.86em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mec-custom-timer-main span {
+  display: block;
+  color: #b8c0cc;
+  font-size: 0.78em;
+}
+
+.mec-custom-timer-bar {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  overflow: hidden;
+}
+
+.mec-custom-timer-bar i {
+  display: block;
+  height: 100%;
+  background: #70bfff;
+}
+
+.mec-custom-timer-row.expired .mec-custom-timer-bar i {
+  background: #ffca70;
+}
+
+
+/* v0.9.8 — logo Mothership dans la poignée du tiroir */
+.mwp-tray-logo,
+.mec-tray-handle img.mwp-tray-logo,
+.sdx-tray-handle img.mwp-tray-logo {
+  width: 16px;
+  height: 16px;
+  display: block;
+  object-fit: contain;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+/* Fallback si l'ancienne icône Font Awesome est injectée uniquement par classe */
+.mwp-tray-logo-as-icon {
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-block !important;
+  background: url("../assets/mothership-m-logo-16.png") center / contain no-repeat !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+.mwp-tray-logo-as-icon::before {
+  content: "" !important;
+}
+
+
+/* v0.9.9 — logo visible dans la poignée du tiroir */
+.mec-vitals-tray-handle .mwp-tray-logo,
+.mwp-tray-logo {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.mec-vitals-tray-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Correction d'un remplacement trop large de v0.9.8 */
+.mwp-tray-logo-as-iconbeat::before {
+  content: "\f21e" !important;
+}
+
+
+/* v0.10.0 — Conditions d’environnement */
+.mec-environment-strip-host {
+  position: absolute;
+  left: calc(var(--mec-tray-width, 372px) + 8px);
+  top: 86px;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.mec-environment-strip {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.mec-environment-button {
+  position: relative;
+  width: 34px;
+  min-width: 34px !important;
+  height: 34px;
+  min-height: 34px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  background: rgba(7, 11, 15, 0.92) !important;
+  color: #d9e6f5 !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.mec-environment-button.inactive {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+
+.mec-environment-button.active {
+  opacity: 1;
+  filter: none;
+  color: #ffffff !important;
+  border-color: rgba(112,191,255,0.75) !important;
+  background: rgba(15, 58, 90, 0.96) !important;
+  box-shadow: 0 0 0 1px rgba(112,191,255,0.22), 0 0 12px rgba(112,191,255,0.35);
+}
+
+.mec-environment-button i {
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.mec-environment-button span {
+  position: absolute;
+  left: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 42px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.78);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mec-environment-alert {
+  border-color: #70bfff;
+}
+
+/* Si le tiroir est plus compact, garde les icônes accrochées au bord visible */
+@media (max-width: 900px) {
+  .mec-environment-strip-host {
+    left: calc(100% + 6px);
+  }
+}
+
+
+/* v0.10.1 — correction affichage de la colonne environnement */
+#mec-vitals-tray .mec-environment-strip-host {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 120px;
+  z-index: 100;
+  pointer-events: auto;
+  display: block;
+  overflow: visible;
+}
+
+#mec-vitals-tray:not(.expanded) .mec-environment-strip-host {
+  display: none;
+}
+
+#mec-vitals-tray .mec-environment-strip {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+#mec-vitals-tray .mec-environment-button {
+  width: 34px;
+  min-width: 34px !important;
+  height: 34px;
+  min-height: 34px !important;
+}
+
+/* Configuration Foundry des environnements */
+.mwp-environment-config-form .mwp-env-config-actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.mwp-environment-config-form .mwp-env-config-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mwp-environment-config-form .mwp-env-config-row {
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 6px;
+  padding: 8px 10px 10px;
+}
+
+.mwp-environment-config-form .mwp-env-config-row legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.mwp-environment-config-form textarea {
+  min-height: 48px;
+  resize: vertical;
+}
+
+
+/* v0.10.3 — fenêtre clic droit des environnements */
+.mwp-env-dialog {
+  display: grid;
+  gap: 10px;
+}
+
+.mwp-env-dialog-head {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(112,191,255,0.08);
+  border: 1px solid rgba(112,191,255,0.25);
+}
+
+.mwp-env-dialog-head i {
+  font-size: 20px;
+  color: #70bfff;
+  text-align: center;
+}
+
+.mwp-env-dialog-head strong {
+  display: block;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mwp-env-dialog-head span {
+  display: block;
+  color: #b8c0cc;
+  font-size: 0.9em;
+}
+
+.mwp-env-dialog-rules,
+.mwp-env-dialog-times {
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.035);
+}
+
+.mwp-env-dialog h4 {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mwp-env-dialog-rules p {
+  margin: 0;
+  color: #d8dce4;
+  line-height: 1.35;
+}
+
+.mwp-env-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.mwp-env-custom-time {
+  margin-top: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.mwp-env-custom-time label {
+  color: #b8c0cc;
+  font-size: 0.85em;
+}
+
+.mwp-env-custom-time > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+}
+
+.mwp-env-custom-time input {
+  min-width: 0;
+}
+
+
+/* v0.10.4 — icônes environnement visibles même tiroir replié */
+#mec-vitals-tray:not(.expanded) .mec-environment-strip-host {
+  display: block !important;
+  left: calc(100% + 8px);
+  top: 54px;
+}
+
+#mec-vitals-tray:not(.expanded) .mec-environment-button {
+  width: 30px;
+  min-width: 30px !important;
+  height: 30px;
+  min-height: 30px !important;
+}
+
+#mec-vitals-tray:not(.expanded) .mec-environment-button span {
+  left: 34px;
+}
+
+
+/* v0.10.5 — overlays vidéo et annonce centrale environnement */
+#mwp-environment-visuals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+#mwp-environment-visuals .mwp-environment-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  mix-blend-mode: screen;
+  filter: saturate(0.9) contrast(1.05);
+}
+
+#mwp-environment-visuals.has-video .mwp-environment-video {
+  opacity: var(--mwp-overlay-opacity, 0.70);
+}
+
+#mwp-environment-visuals .mwp-environment-announcement {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%) scale(0.96);
+  max-width: min(560px, 70vw);
+  padding: 9px 16px;
+  border: 1px solid rgba(112, 191, 255, 0.42);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.58);
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  box-shadow: 0 0 24px rgba(112, 191, 255, 0.18);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+#mwp-environment-visuals .mwp-environment-announcement.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* v0.10.6 — lisibilité fenêtre clic droit environnement */
+.window-app .window-content .mwp-env-dialog {
+  color: #111820 !important;
+}
+
+.window-app .window-content .mwp-env-dialog-head {
+  background: #eaf5ff !important;
+  border-color: #9cc8ef !important;
+}
+
+.window-app .window-content .mwp-env-dialog-head i {
+  color: #1d78b8 !important;
+}
+
+.window-app .window-content .mwp-env-dialog-head strong {
+  color: #111820 !important;
+}
+
+.window-app .window-content .mwp-env-dialog-head span {
+  color: #4a5563 !important;
+}
+
+.window-app .window-content .mwp-env-dialog-rules,
+.window-app .window-content .mwp-env-dialog-times {
+  background: #ffffff !important;
+  border-color: #b9c2cc !important;
+}
+
+.window-app .window-content .mwp-env-dialog h4 {
+  color: #111820 !important;
+}
+
+.window-app .window-content .mwp-env-dialog-rules p {
+  color: #263241 !important;
+  font-weight: 500;
+}
+
+.window-app .window-content .mwp-env-time-grid button,
+.window-app .window-content .mwp-env-custom-time button,
+.window-app .window-content .mwp-env-dialog button {
+  color: #111820 !important;
+}
+
+.window-app .window-content .mwp-env-custom-time label {
+  color: #4a5563 !important;
+  font-weight: 600;
+}
+
+.window-app .window-content .mwp-env-custom-time input {
+  color: #111820 !important;
+  background: #ffffff !important;
+  border-color: #7f8a98 !important;
+}
+
+.window-app .window-content .mwp-env-dialog input::placeholder {
+  color: #6b7280 !important;
+  opacity: 1;
+}
+
+/* Les boutons de footer héritent parfois d'un blanc peu lisible avec certains thèmes */
+.window-app .dialog-buttons button {
+  color: #111820;
+}
+
+
+/* v0.10.7 — configuration de l’opacité overlay */
+.mwp-environment-config-form input[name$=".videoOpacity"] {
+  max-width: 90px;
+}

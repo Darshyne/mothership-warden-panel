@@ -1,0 +1,18 @@
+<div class="mec-card mec-card--stimpack-overdose mec-card--player {{#if stimpackOverdose.danger}}danger{{/if}} {{#if stimpackOverdose.critical}}critical{{/if}}">
+  <div class="mec-card-head">
+    <strong>Stimpack</strong>
+    <span class="{{#if stimpackOverdose.danger}}mec-vital-critical{{/if}}">
+      {{stimpackOverdose.severity}} dose(s)
+    </span>
+  </div>
+
+  <div class="mec-stimpack-line">
+    <span>Prochaine dose expirée dans : <strong>{{stimpackOverdose.nextExpiry}}</strong></span>
+  </div>
+
+  {{#if stimpackOverdose.danger}}
+    <button type="button" class="mec-player-roll" title="Tester l'overdose" data-action="stimpack-roll" data-actor-id="{{actorData.id}}">
+      <i class="fas fa-dice-d10"></i> Tester l’overdose
+    </button>
+  {{/if}}
+</div>

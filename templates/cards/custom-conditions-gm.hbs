@@ -1,0 +1,29 @@
+<div class="mec-card mec-card--custom-conditions">
+  <div class="mec-card-head">
+    <strong>Conditions</strong>
+    <button type="button" class="mec-icon-button" title="Ajouter une condition" data-action="custom-condition-add" data-actor-id="{{actorData.id}}">
+      <i class="fas fa-plus"></i>
+    </button>
+  </div>
+
+  {{#if customConditions.items.length}}
+    <div class="mec-condition-list">
+      {{#each customConditions.items}}
+        <div class="mec-condition-pill {{#if expired}}expired{{/if}}">
+          <button type="button" class="mec-condition-main" title="Afficher la description" data-action="custom-condition-show" data-actor-id="{{../actorData.id}}" data-item-id="{{id}}">
+            <span class="mec-condition-name">{{name}}</span>
+            <span class="mec-condition-time">{{remaining}}{{#if isManual}} · feuille{{/if}}</span>
+          </button>
+          <button type="button" title="Modifier" data-action="custom-condition-edit" data-actor-id="{{../actorData.id}}" data-item-id="{{id}}">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button type="button" class="mec-danger-button" title="Supprimer" data-action="custom-condition-remove" data-actor-id="{{../actorData.id}}" data-item-id="{{id}}">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="mec-empty mec-compact-empty">Aucune condition personnalisée.</div>
+  {{/if}}
+</div>

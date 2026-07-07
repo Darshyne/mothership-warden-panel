@@ -1,0 +1,79 @@
+<div class="mec-panel mec-gm mec-warden-panel">
+  <nav class="mec-tray-tabs">
+    <button type="button" data-tray-tab="status" class="{{#if isStatusTab}}active{{/if}}">
+      Status
+    </button>
+    <button type="button" data-tray-tab="loot" class="{{#if isLootTab}}active{{/if}}">
+      Loot
+    </button>
+    <button type="button" data-tray-tab="encounter" class="{{#if isEncounterTab}}active{{/if}}">
+      Rencontre
+    </button>
+  </nav>
+
+  {{#if isStatusTab}}
+
+  <div class="mec-gm-filter-bar">
+    {{#if features.oxygen}}
+      <label><input type="checkbox" data-gm-filter="oxygen" {{#if gmFilters.oxygen}}checked{{/if}}> O₂</label>
+    {{/if}}
+
+    {{#if features.courbure}}
+      <label><input type="checkbox" data-gm-filter="courbure" {{#if gmFilters.courbure}}checked{{/if}}> Bend</label>
+    {{/if}}
+
+    {{#if features.customConditions}}
+      <label><input type="checkbox" data-gm-filter="customConditions" {{#if gmFilters.customConditions}}checked{{/if}}> Cond</label>
+    {{/if}}
+
+    {{#if features.survival}}
+      <label><input type="checkbox" data-gm-filter="survival" {{#if gmFilters.survival}}checked{{/if}}> Srv</label>
+    {{/if}}
+
+    {{#if features.stimpackOverdose}}
+      <label><input type="checkbox" data-gm-filter="stimpackOverdose" {{#if gmFilters.stimpackOverdose}}checked{{/if}}> Drug</label>
+    {{/if}}
+  </div>
+
+  {{#unless hasActors}}
+    <div class="mec-empty">Aucun personnage à afficher.</div>
+  {{/unless}}
+
+  {{#each actors}}
+    <section class="mec-character-block">
+      <header class="mec-character-header">
+        <img class="mec-portrait mec-open-actor" data-action="open-actor-sheet" data-actor-id="{{id}}" src="{{img}}" alt="{{name}}" title="Ouvrir la fiche">
+        <div class="mec-character-title">
+          <h3>{{name}}</h3>
+          <div class="mec-vitals-inline">
+            <span class="{{#if vitals.health.critical}}mec-vital-critical{{/if}}" title="Santé">
+              <i class="fas fa-heart mec-vital-icon" data-action="vital-adjust" data-right-action="vital-adjust" data-actor-id="{{id}}" data-stat="health" title="Santé : clic gauche +1 / clic droit -1"></i> {{vitals.health.current}}/{{vitals.health.max}}
+            </span>
+            <span class="{{#if vitals.wounds.critical}}mec-vital-critical{{/if}}" title="Blessures">
+              <i class="fas fa-user-injured mec-vital-icon" data-action="vital-adjust" data-right-action="vital-adjust" data-actor-id="{{id}}" data-stat="wounds" title="Blessures : clic gauche +1 / clic droit -1"></i> {{vitals.wounds.current}}/{{vitals.wounds.max}}
+            </span>
+            <span class="{{#if vitals.stress.critical}}mec-vital-critical{{/if}}" title="Stress">
+              <i class="fas fa-brain mec-vital-icon" data-action="vital-adjust" data-right-action="vital-adjust" data-actor-id="{{id}}" data-stat="stress" title="Stress : clic gauche +1 / clic droit -1"></i> {{vitals.stress.current}}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <div class="mec-card-stack">
+        {{#each cards}}
+          {{{html}}}
+        {{/each}}
+      </div>
+    </section>
+  {{/each}}
+  {{/if}}
+
+  {{#if isLootTab}}
+    {{{lootHtml}}}
+  {{/if}}
+
+  {{#if isEncounterTab}}
+    {{{encounterHtml}}}
+  {{/if}}
+
+</div>

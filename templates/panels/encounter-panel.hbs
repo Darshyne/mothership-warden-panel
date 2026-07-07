@@ -1,0 +1,179 @@
+<div class="mec-encounter-panel">
+  <section class="mec-loot-config-card mec-encounter-card">
+    <header class="mec-loot-section-head">
+      <strong>Rencontres</strong>
+      <span>{{#if encounter.hasTables}}{{encounter.tables.length}} table(s){{else}}vide{{/if}}</span>
+    </header>
+
+    <div class="mec-encounter-drop-zone" data-encounter-drop>
+      <i class="fas fa-table"></i>
+      <span>Glissez une table de rencontre ou un dossier de tables ici</span>
+    </div>
+
+    {{#if encounter.hasTables}}
+      <div class="mec-encounter-table-list">
+        {{#each encounter.tables}}
+          <div class="mec-encounter-table-row {{#if selected}}selected{{/if}}">
+            <button type="button"
+                    class="mec-encounter-roll-button"
+                    title="Lancer cette table"
+                    data-action="encounter-roll-table"
+                    data-table-uuid="{{uuid}}">
+              <i class="fas fa-dice-d20"></i>
+            </button>
+
+            <button type="button"
+                    class="mec-encounter-select-button"
+                    title="Sélectionner cette table"
+                    data-action="encounter-select-table"
+                    data-table-uuid="{{uuid}}">
+              <span>{{name}}</span>
+            </button>
+
+            <button type="button"
+                    class="mec-danger-button mec-encounter-remove-button"
+                    title="Supprimer cette table"
+                    data-action="encounter-remove-table"
+                    data-table-uuid="{{uuid}}">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="mec-loot-hint">Aucune table. Glissez une RollTable ou un dossier contenant des RollTables.</p>
+    {{/if}}
+  </section>
+
+
+  <section class="mec-loot-config-card mec-encounter-card">
+    <header class="mec-loot-section-head">
+      <strong>Timer personnalisé</strong>
+      <button type="button"
+              class="mec-icon-button"
+              title="Créer un timer"
+              data-action="encounter-timer-add">
+        <i class="fas fa-plus"></i>
+      </button>
+    </header>
+
+    {{#if encounter.hasCustomTimers}}
+      <div class="mec-custom-timer-list">
+        {{#each encounter.customTimers}}
+          <div class="mec-custom-timer-row {{#if isExpired}}expired{{/if}}">
+            <div class="mec-custom-timer-main">
+              <strong>{{name}}</strong>
+              <span>{{#if isExpired}}Terminé{{else}}{{remaining}} / {{duration}}{{/if}}</span>
+              <div class="mec-custom-timer-bar">
+                <i style="width: {{progress}}%;"></i>
+              </div>
+            </div>
+
+            <button type="button"
+                    class="mec-icon-button"
+                    title="Relancer"
+                    data-action="encounter-timer-restart"
+                    data-timer-id="{{id}}">
+              <i class="fas fa-redo"></i>
+            </button>
+
+            <button type="button"
+                    class="mec-icon-button"
+                    title="Éditer"
+                    data-action="encounter-timer-edit"
+                    data-timer-id="{{id}}">
+              <i class="fas fa-edit"></i>
+            </button>
+
+            <button type="button"
+                    class="mec-danger-button mec-icon-button"
+                    title="Supprimer"
+                    data-action="encounter-timer-delete"
+                    data-timer-id="{{id}}">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="mec-loot-hint">Aucun timer personnalisé.</p>
+    {{/if}}
+  </section>
+
+  <section class="mec-loot-config-card mec-encounter-card">
+    <header class="mec-loot-section-head">
+      <strong>Gradient Descent Mode</strong>
+      <button type="button"
+              class="mec-switch {{#if encounter.gradient.enabled}}active{{/if}}"
+              title="{{#if encounter.gradient.enabled}}Mode Gradient Descent actif{{else}}Mode Gradient Descent inactif{{/if}}"
+              data-action="encounter-toggle-gradient">
+        <span class="mec-switch-track">
+          <span class="mec-switch-thumb"></span>
+        </span>
+      </button>
+    </header>
+
+    <div class="mec-encounter-status">
+      <div><span>Table sélectionnée</span><strong>{{#if encounter.selected}}{{encounter.selected.name}}{{else}}—{{/if}}</strong></div>
+      <div><span>Prochain test</span><strong>{{encounter.gradient.remaining}}</strong></div>
+      <div><span>Intervalle</span><strong>{{encounter.gradient.interval}}</strong></div>
+    </div>
+
+    <div class="mec-encounter-actions">
+      <button type="button" data-action="encounter-manual-check">
+        Test manuel
+      </button>
+      <button type="button" data-action="encounter-force">
+        Forcer rencontre
+      </button>
+      <button type="button" data-action="encounter-reset-timer">
+        Reset timer
+      </button>
+    </div>
+
+    <div class="mec-encounter-mode-options">
+      <div class="mec-encounter-mode-row">
+        <div>
+          <strong>Réaction dégradée</strong>
+          <span>Désavantage au jet de réaction — 24 h</span>
+          <small>{{#if encounter.degraded.enabled}}Temps restant : {{encounter.degraded.remaining}}{{else}}Inactif{{/if}}</small>
+        </div>
+        <button type="button"
+                class="mec-switch {{#if encounter.degraded.enabled}}active{{/if}}"
+                title="Activer/désactiver la réaction dégradée"
+                data-action="encounter-toggle-degraded">
+          <span class="mec-switch-track">
+            <span class="mec-switch-thumb"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="mec-encounter-mode-row">
+        <div>
+          <strong>Rencontres forcées</strong>
+          <span>Androïdes de sécurité hostiles — 48 h</span>
+          <small>
+            {{#if encounter.forcedSecurity.enabled}}
+              Restantes : {{encounter.forcedSecurity.remainingCount}} — expire dans {{encounter.forcedSecurity.remaining}}
+            {{else}}
+              Inactif
+            {{/if}}
+          </small>
+        </div>
+        <button type="button"
+                class="mec-switch {{#if encounter.forcedSecurity.enabled}}active{{/if}}"
+                title="Activer/désactiver les rencontres forcées"
+                data-action="encounter-toggle-forced-security">
+          <span class="mec-switch-track">
+            <span class="mec-switch-thumb"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <p class="mec-loot-hint">
+      En mode GD : toutes les 10 minutes de temps monde, lance 1d100. Un double déclenche une rencontre.
+      &lt;50 = proche, &gt;50 = lointaine. Une réaction 1d100 est ajoutée.
+    </p>
+  </section>
+</div>

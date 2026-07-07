@@ -1,0 +1,18 @@
+<div class="mec-card mec-card--survival">
+  <div class="mec-card-head">
+    <strong>Survie</strong>
+    {{#if survival.hungry}}<span class="mec-vital-critical">Affamé</span>{{else}}<span>OK</span>{{/if}}
+  </div>
+
+  <div class="mec-survival-lines">
+    <div class="mec-survival-line {{#if survival.food.expired}}expired{{/if}}">
+      <span title="Nourriture"><i class="fas fa-utensils"></i> {{survival.food.remaining}}</span>
+      <button type="button" data-action="survival-food-reset" data-actor-id="{{actorData.id}}" title="Repas pris">Repas</button>
+    </div>
+
+    <div class="mec-survival-line {{#if survival.water.expired}}expired{{/if}}">
+      <span title="Eau"><i class="fas fa-tint"></i> {{survival.water.remaining}}</span>
+      <button type="button" data-action="survival-water-reset" data-actor-id="{{actorData.id}}" title="A bu">Boire</button>
+    </div>
+  </div>
+</div>

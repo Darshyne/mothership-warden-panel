@@ -1,0 +1,122 @@
+<div class="mec-loot-panel">
+  <section class="mec-loot-config-card">
+    <header class="mec-loot-section-head">
+      <strong>Loot</strong>
+      <button type="button"
+              class="mec-switch {{#unless loot.locked}}active{{/unless}}"
+              title="{{#if loot.locked}}Fouille verrouillée{{else}}Fouille ouverte{{/if}}"
+              data-action="loot-toggle-lock">
+        <span class="mec-switch-track">
+          <span class="mec-switch-thumb"></span>
+        </span>
+      </button>
+    </header>
+
+    <div class="mec-loot-choice-block">
+      <div class="mec-loot-choice-title">Table de loot</div>
+      <div class="mec-loot-button-grid">
+        {{#each loot.tables}}
+          <button type="button"
+                  class="mec-loot-choice-button {{#if selected}}active{{/if}}"
+                  data-action="loot-select-table"
+                  data-table-name="{{name}}">
+            {{name}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="mec-loot-choice-block">
+      <div class="mec-loot-choice-title">Nombre de jets</div>
+      <div class="mec-loot-preset-grid">
+        {{#each loot.formulaPresets}}
+          <button type="button"
+                  class="mec-loot-choice-button {{#if selected}}active{{/if}}"
+                  data-action="loot-select-formula"
+                  data-formula="{{formula}}">
+            {{formula}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="mec-loot-choice-block">
+      <div class="mec-loot-choice-title">Événement de loot</div>
+      <div class="mec-loot-button-grid">
+        <button type="button"
+                class="mec-loot-choice-button {{#unless loot.eventTableName}}active{{/unless}}"
+                data-action="loot-select-event-table"
+                data-table-name="">
+          Aucun
+        </button>
+        {{#each loot.eventTables}}
+          <button type="button"
+                  class="mec-loot-choice-button {{#if selected}}active{{/if}}"
+                  data-action="loot-select-event-table"
+                  data-table-name="{{name}}">
+            {{name}}
+          </button>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="mec-loot-actions mec-loot-actions-single">
+      <button type="button" data-action="loot-roll-gm">
+        <i class="fas fa-dice-d20"></i> Fouille GM
+      </button>
+    </div>
+  </section>
+
+  <section class="mec-loot-config-card">
+    <header class="mec-loot-section-head">
+      <strong>État</strong>
+    </header>
+    <div class="mec-loot-status">
+      <div><span>Dossier LOOT</span><strong>{{loot.tableCount}} table(s)</strong></div>
+      <div><span>Dossier EVENT</span><strong>{{loot.eventTableCount}} table(s)</strong></div>
+      <div><span>Table active</span><strong>{{#if loot.tableName}}{{loot.tableName}}{{else}}—{{/if}}</strong></div>
+      <div><span>Formule</span><strong>{{loot.formula}}</strong></div>
+      <div><span>Événement</span><strong>{{#if loot.eventTableName}}{{loot.eventTableName}}{{else}}—{{/if}}</strong></div>
+    </div>
+  </section>
+
+  <section class="mec-loot-config-card">
+    <header class="mec-loot-section-head">
+      <strong>Tables rapides</strong>
+      <span>{{#if loot.hasQuickTables}}{{loot.quickTables.length}}{{else}}0{{/if}}</span>
+    </header>
+
+    <div class="mec-loot-drop-zone" data-loot-table-drop>
+      <i class="fas fa-table"></i>
+      <span>Glissez une table aléatoire ici</span>
+    </div>
+
+    {{#if loot.hasQuickTables}}
+      <div class="mec-loot-quick-list">
+        {{#each loot.quickTables}}
+          <div class="mec-loot-quick-row">
+            <button type="button"
+                    class="mec-loot-quick-roll"
+                    title="Lancer cette table"
+                    data-action="loot-roll-quick-table"
+                    data-table-uuid="{{uuid}}">
+              <i class="fas fa-dice-d20"></i>
+              <span>{{name}}</span>
+            </button>
+            <button type="button"
+                    class="mec-danger-button mec-loot-quick-remove"
+                    title="Supprimer cette table"
+                    data-action="loot-remove-quick-table"
+                    data-table-uuid="{{uuid}}">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="mec-loot-hint">Aucune table rapide. Glissez une table aléatoire depuis la sidebar ou un compendium.</p>
+    {{/if}}
+  </section>
+
+
+</div>

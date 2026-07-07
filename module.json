@@ -1,12 +1,43 @@
 {
   "id": "mothership-warden-panel",
   "title": "Mothership Warden Panel",
-  "description": "Panneau du Gardien pour Mothership : fonctions vitales, oxygène, Courbure, conditions, survie, loot, rencontres, environnements.",
+  "description": "Panneau latéral MJ pour Mothership : opacité réglable des overlays vidéo d’environnement.",
   "version": "0.10.7",
-  "authors": [{ "name": "Darshyne" }],
-  "compatibility": { "minimum": "12", "verified": "13", "maximum": "13" },
-  "esmodules": ["scripts/main.js"],
-  "styles": ["styles/enhanced-condition.css"],
+  "authors": [
+    {
+      "name": "Raphaël / ChatGPT"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13",
+    "maximum": "13"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/enhanced-condition.css"
+  ],
+  "templates": [
+    "templates/gm-panel.hbs",
+    "templates/player-panel.hbs",
+    "templates/cards/oxygen-gm.hbs",
+    "templates/cards/oxygen-player.hbs",
+    "templates/cards/courbure-gm.hbs",
+    "templates/cards/courbure-player.hbs",
+    "templates/cards/custom-conditions-gm.hbs",
+    "templates/cards/custom-conditions-player.hbs",
+    "templates/cards/survival-gm.hbs",
+    "templates/cards/survival-player.hbs",
+    "templates/cards/stimpack-overdose-gm.hbs",
+    "templates/cards/stimpack-overdose-player.hbs",
+    "templates/panels/loot-panel.hbs",
+    "templates/panels/encounter-panel.hbs",
+    "templates/environment-strip.hbs",
+    "templates/environment-config.hbs"
+  ],
+  "socket": true,
   "relationships": {
     "systems": [{ "id": "mosh", "type": "system" }]
   },
