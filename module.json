@@ -1,0 +1,16 @@
+{
+  "id": "mothership-warden-panel",
+  "title": "Mothership Warden Panel",
+  "description": "Panneau du Gardien pour Mothership : fonctions vitales, oxygène, Courbure, conditions, survie, loot, rencontres, environnements.",
+  "version": "0.10.7",
+  "authors": [{ "name": "Darshyne" }],
+  "compatibility": { "minimum": "12", "verified": "13", "maximum": "13" },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/enhanced-condition.css"],
+  "relationships": {
+    "systems": [{ "id": "mosh", "type": "system" }]
+  },
+  "url": "https://github.com/Darshyne/mothership-warden-panel",
+  "manifest": "https://raw.githubusercontent.com/Darshyne/mothership-warden-panel/main/module.json",
+  "download": "https://github.com/Darshyne/mothership-warden-panel/releases/latest/download/mothership-warden-panel.zip"
+}
