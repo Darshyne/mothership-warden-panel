@@ -164,7 +164,7 @@ class GmVitalsTray {
     this._ensureElement();
 
     const data = await this.app.getData({});
-    const html = await renderTemplate(`modules/${MODULE_ID}/templates/gm-panel.hbs`, data);
+    const html = await foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/gm-panel.hbs`, data);
 
     this._body.innerHTML = html;
 
@@ -280,7 +280,7 @@ export class VitalSignsApp {
 
     if (game.user.isGM) {
       data.loot = await LootFeature.getData();
-      data.lootHtml = await renderTemplate(`modules/${MODULE_ID}/templates/panels/loot-panel.hbs`, data);
+      data.lootHtml = await foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/panels/loot-panel.hbs`, data);
       data.encounter = await EncounterFeature.getData();
       data.encounterHtml = await EncounterFeature.renderPanel(data);
 
@@ -410,7 +410,7 @@ export class VitalSignsApp {
     this._ensurePlayerWindow();
 
     const data = await this.getData({});
-    const html = await renderTemplate(`modules/${MODULE_ID}/templates/player-panel.hbs`, data);
+    const html = await foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/player-panel.hbs`, data);
 
     const body = this.element.querySelector(".mec-player-window-body");
     body.innerHTML = html;

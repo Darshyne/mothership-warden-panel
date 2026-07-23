@@ -206,7 +206,7 @@ async function getData(actor) {
 }
 
 async function renderCard(actor, actorData, mode) {
-  return renderTemplate(`modules/${MODULE_ID}/templates/cards/stimpack-overdose-${mode}.hbs`, {
+  return foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/cards/stimpack-overdose-${mode}.hbs`, {
     actor,
     actorData,
     stimpackOverdose: actorData.features.stimpackOverdose

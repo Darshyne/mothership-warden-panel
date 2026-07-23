@@ -147,7 +147,7 @@ ${evtSection}
 //  MoshLootApp — fenêtre de révélation joueur
 // ─────────────────────────────────────────────────────────────
 
-class MoshLootApp extends Application {
+class MoshLootApp extends foundry.applications.api.ApplicationV2 {
 
   constructor(items, tableName, options = {}) {
     super(options);
@@ -160,18 +160,17 @@ class MoshLootApp extends Application {
     this._onCooldown   = false;
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "mosh-loot-roller", title: "FOUILLE",
-      template: null, width: 640, height: "auto",
-      resizable: false, classes: ["mosh-loot-roller"]
-    });
-  }
+  static DEFAULT_OPTIONS = {
+    id: "mosh-loot-roller",
+    window: { title: "FOUILLE", resizable: false },
+    position: { width: 640, height: "auto" },
+    classes: ["mosh-loot-roller"]
+  };
 
-  async _renderInner() {
+  async _renderHTML(context, options) {
     const safeTable = this._tableName
       ? `<div class="mosh-loot-tablename">${this._tableName}</div>` : "";
-    return $(`
+    return `
       <div style="position:relative;">
         <div class="mosh-loot-scanline"></div>
         <div class="mosh-loot-header">
@@ -194,7 +193,11 @@ class MoshLootApp extends Application {
           <div class="mosh-loot-count"><span id="mosh-count">0</span> / ${this._lootItems.length} OBJETS</div>
           <button class="mosh-btn-close" id="mosh-close">FERMER</button>
         </div>
-      </div>`);
+      </div>`;
+  }
+
+  _replaceHTML(result, content, options) {
+    content.innerHTML = result;
   }
 
   _itemHTML(item, i) {
@@ -231,23 +234,25 @@ class MoshLootApp extends Application {
     }
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".mosh-loot-list").on("click", ".mosh-loot-item.revealed:not(.added):not(.cooldown)", async (ev) => {
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+    this.element.querySelector(".mosh-loot-list")?.addEventListener("click", async (ev) => {
       if (this._onCooldown) return;
-      await this._addItemToActor(this._lootItems[parseInt(ev.currentTarget.dataset.index)], ev.currentTarget);
+      const li = ev.target.closest(".mosh-loot-item.revealed:not(.added):not(.cooldown)");
+      if (!li) return;
+      await this._addItemToActor(this._lootItems[parseInt(li.dataset.index)], li);
     });
-    html.find("#mosh-close").on("click", () => this.close());
+    this.element.querySelector("#mosh-close")?.addEventListener("click", () => this.close());
     setTimeout(() => { this._startSound(); this._startReveal(); }, 400);
   }
 
   _startReveal() {
-    const list     = this.element.find(".mosh-loot-list");
-    const progress = this.element.find("#mosh-progress")[0];
-    const status   = this.element.find("#mosh-status")[0];
-    const counter  = this.element.find("#mosh-count")[0];
-    if (!list.length) return;
-    const items = list.find(".mosh-loot-item.crypted").toArray();
+    const list     = this.element.querySelector(".mosh-loot-list");
+    const progress = this.element.querySelector("#mosh-progress");
+    const status   = this.element.querySelector("#mosh-status");
+    const counter  = this.element.querySelector("#mosh-count");
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll(".mosh-loot-item.crypted"));
     const total = this._lootItems.length;
     let idx = 0;
     const delay = Math.round(Math.max(900, Math.min(2200, 10000 / (total || 1))));
@@ -259,7 +264,7 @@ class MoshLootApp extends Application {
         return;
       }
       this._revealItem(items[idx++]);
-      const n = list.find(".mosh-loot-item.revealed").length;
+      const n = list.querySelectorAll(".mosh-loot-item.revealed").length;
       if (counter) counter.textContent = n;
       if (progress) progress.style.width = `${(n / total) * 100}%`;
     }, delay);
@@ -276,7 +281,7 @@ class MoshLootApp extends Application {
 
   _startCooldown() {
     this._onCooldown = true;
-    const list = this.element?.find(".mosh-loot-list")[0];
+    const list = this.element?.querySelector(".mosh-loot-list");
     if (list) list.classList.add("mosh-cooldown-active");
     this._animateCooldown(this._cooldown);
     setTimeout(() => {
@@ -286,7 +291,7 @@ class MoshLootApp extends Application {
   }
 
   _animateCooldown(duration) {
-    const bar = this.element?.find("#mosh-cooldown-bar")[0];
+    const bar = this.element?.querySelector("#mosh-cooldown-bar");
     if (!bar) return;
     bar.style.transition = "none";
     bar.style.width = "100%";
@@ -297,7 +302,7 @@ class MoshLootApp extends Application {
 
   markItemTaken(index) {
     if (!this.element) return;
-    const li = this.element.find(`.mosh-loot-item[data-index="${index}"]`)[0];
+    const li = this.element.querySelector(`.mosh-loot-item[data-index="${index}"]`);
     if (li && !li.classList.contains("added")) {
       li.classList.add("added", "taken-by-other");
       setTimeout(() => li.classList.remove("taken-by-other"), 800);
@@ -345,22 +350,26 @@ class MoshLootApp extends Application {
 //  MoshWaitApp — fenêtre d'attente joueur
 // ─────────────────────────────────────────────────────────────
 
-class MoshWaitApp extends Application {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "mosh-loot-wait", title: "FOUILLE EN COURS",
-      template: null, width: 380, height: "auto",
-      resizable: false, classes: ["mosh-loot-roller"]
-    });
-  }
-  async _renderInner() {
-    return $(`
+class MoshWaitApp extends foundry.applications.api.ApplicationV2 {
+  static DEFAULT_OPTIONS = {
+    id: "mosh-loot-wait",
+    window: { title: "FOUILLE EN COURS", resizable: false },
+    position: { width: 380, height: "auto" },
+    classes: ["mosh-loot-roller"]
+  };
+
+  async _renderHTML(context, options) {
+    return `
       <div style="position:relative;padding:32px 24px;text-align:center;">
         <div class="mosh-loot-scanline"></div>
         <div class="mosh-wait-icon">◉</div>
         <div class="mosh-wait-text">FOUILLE EN COURS</div>
         <div class="mosh-wait-sub">En attente de validation...</div>
-      </div>`);
+      </div>`;
+  }
+
+  _replaceHTML(result, content, options) {
+    content.innerHTML = result;
   }
 }
 
@@ -368,7 +377,7 @@ class MoshWaitApp extends Application {
 //  MoshGMValidateApp — fenêtre GM : valider / refuser
 // ─────────────────────────────────────────────────────────────
 
-class MoshGMValidateApp extends Application {
+class MoshGMValidateApp extends foundry.applications.api.ApplicationV2 {
 
   constructor(request, options = {}) {
     super(options);
@@ -376,15 +385,14 @@ class MoshGMValidateApp extends Application {
     this._resolved = false;
   }
 
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "mosh-gm-validate", title: "⬡ DEMANDE DE FOUILLE",
-      template: null, width: 520, height: "auto",
-      resizable: false, classes: ["mosh-loot-roller"]
-    });
-  }
+  static DEFAULT_OPTIONS = {
+    id: "mosh-gm-validate",
+    window: { title: "⬡ DEMANDE DE FOUILLE", resizable: false },
+    position: { width: 520, height: "auto" },
+    classes: ["mosh-loot-roller"]
+  };
 
-  async _renderInner() {
+  async _renderHTML(context, options) {
     const { userName, tableName, items, eventResult } = this._request;
     const isGMSolo = !this._request.userId;
 
@@ -404,7 +412,7 @@ class MoshGMValidateApp extends Application {
          </div>`
       : "";
 
-    return $(`
+    return `
       <div class="mosh-gm-dialog" style="padding:16px 0 4px;" data-gm-solo="${isGMSolo}">
         <div class="mosh-gm-validate-header">
           <div class="mosh-gm-validate-who">
@@ -437,13 +445,17 @@ class MoshGMValidateApp extends Application {
           <button class="mosh-btn-deny"  id="mosh-deny">✕ REFUSER</button>
           <button class="mosh-btn-grant" id="mosh-grant">✓ ACCORDER</button>
         </div>
-      </div>`);
+      </div>`;
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
+  _replaceHTML(result, content, options) {
+    content.innerHTML = result;
+  }
 
-    html.find("#mosh-deny").on("click", () => {
+  async _onRender(context, options) {
+    await super._onRender(context, options);
+
+    this.element.querySelector("#mosh-deny")?.addEventListener("click", () => {
       if (this._request.userId !== null) {
         emitToUser(this._request.userId, { action: "lootDeny" });
       }
@@ -452,11 +464,11 @@ class MoshGMValidateApp extends Application {
       this.close();
     });
 
-    html.find("#mosh-grant").on("click", async () => {
-      const checked = html.find(".mosh-gm-item-check:checked")
-        .map((_, el) => parseInt(el.dataset.index)).get();
+    this.element.querySelector("#mosh-grant")?.addEventListener("click", async () => {
+      const checked = Array.from(this.element.querySelectorAll(".mosh-gm-item-check:checked"))
+        .map(el => parseInt(el.dataset.index));
       const granted = this._request.items.filter((_, i) => checked.includes(i));
-      const mode    = html.find("[name=loot-mode]:checked").val() || "solo";
+      const mode    = this.element.querySelector("[name=loot-mode]:checked")?.value || "solo";
       const req     = this._request;
 
       this._resolved = true;
@@ -469,11 +481,11 @@ class MoshGMValidateApp extends Application {
 
       if (mode === "group") {
         game.socket.emit(SOCKET, { action: "lootBroadcast", items: granted, tableName: req.tableName });
-        const ex = Object.values(ui.windows).find(w => w.id === "mosh-loot-roller");
+        const ex = foundry.applications.instances.get("mosh-loot-roller");
         if (ex) ex.close();
         new MoshLootApp(granted, req.tableName).render(true);
       } else if (req.userId === null) {
-        const ex = Object.values(ui.windows).find(w => w.id === "mosh-loot-roller");
+        const ex = foundry.applications.instances.get("mosh-loot-roller");
         if (ex) ex.close();
         new MoshLootApp(granted, req.tableName).render(true);
       } else {
@@ -660,7 +672,7 @@ class MoshLootRoller {
     const items = await MoshLootRoller._drawFromTable(table, rolls);
     if (!items.length) { ui.notifications.warn("MOSH LOOT | Aucun résultat obtenu."); return; }
 
-    const existing = Object.values(ui.windows).find(w => w.id === "mosh-loot-wait");
+    const existing = foundry.applications.instances.get("mosh-loot-wait");
     if (existing) existing.close();
     new MoshWaitApp().render(true);
 
@@ -690,7 +702,7 @@ class MoshLootRoller {
     const eventResult = await MoshLootRoller.drawEventResult();
     _pendingRequest = { userId: null, userName: "GM", items, tableName, eventResult };
 
-    const ex = Object.values(ui.windows).find(w => w.id === "mosh-gm-validate");
+    const ex = foundry.applications.instances.get("mosh-gm-validate");
     if (ex) ex.close();
     new MoshGMValidateApp(_pendingRequest).render(true);
   }
@@ -739,7 +751,7 @@ async function handleSocket(data) {
       userId: data.userId, userName: data.userName,
       items: data.items, tableName: data.tableName, eventResult
     };
-    const existing = Object.values(ui.windows).find(w => w.id === "mosh-gm-validate");
+    const existing = foundry.applications.instances.get("mosh-gm-validate");
     if (existing) existing.close();
     new MoshGMValidateApp(_pendingRequest).render(true);
     return;
@@ -747,17 +759,17 @@ async function handleSocket(data) {
 
   // Synchronisation : item ramassé par un autre joueur
   if (data.action === "lootTaken") {
-    const app = Object.values(ui.windows).find(w => w.id === "mosh-loot-roller");
+    const app = foundry.applications.instances.get("mosh-loot-roller");
     if (app) app.markItemTaken(data.itemIndex);
     return;
   }
 
   // Broadcast groupe (tous les clients, y compris GM — mais GM s'affiche en local)
   if (data.action === "lootBroadcast" && !game.user.isGM) {
-    const wait = Object.values(ui.windows).find(w => w.id === "mosh-loot-wait");
+    const wait = foundry.applications.instances.get("mosh-loot-wait");
     if (wait) wait.close();
     if (!data.items?.length) return;
-    const ex = Object.values(ui.windows).find(w => w.id === "mosh-loot-roller");
+    const ex = foundry.applications.instances.get("mosh-loot-roller");
     if (ex) ex.close();
     new MoshLootApp(data.items, data.tableName).render(true);
     return;
@@ -766,7 +778,7 @@ async function handleSocket(data) {
   // CÔTÉ JOUEUR : réponses ciblées du GM
   if (data.targetUserId && data.targetUserId !== game.user.id) return;
 
-  const wait = Object.values(ui.windows).find(w => w.id === "mosh-loot-wait");
+  const wait = foundry.applications.instances.get("mosh-loot-wait");
   if (wait) wait.close();
 
   if (data.action === "lootDeny") {
@@ -784,7 +796,7 @@ async function handleSocket(data) {
 
   if (data.action === "lootGrant") {
     if (!data.items?.length) return;
-    const ex = Object.values(ui.windows).find(w => w.id === "mosh-loot-roller");
+    const ex = foundry.applications.instances.get("mosh-loot-roller");
     if (ex) ex.close();
     new MoshLootApp(data.items, data.tableName).render(true);
   }

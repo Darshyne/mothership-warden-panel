@@ -509,7 +509,7 @@ async function getData() {
 }
 
 async function renderStrip(data) {
-  return renderTemplate(`modules/${MODULE_ID}/templates/environment-strip.hbs`, data);
+  return foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/environment-strip.hbs`, data);
 }
 
 
@@ -655,69 +655,82 @@ function registerHooks() {
 }
 
 
-class EnvironmentConfigApp extends FormApplication {
-  static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
-      id: "mwp-environment-config",
+class EnvironmentConfigApp extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "mwp-environment-config",
+    tag: "form",
+    classes: ["mwp-environment-config-form"],
+    window: {
       title: "Conditions d’environnement",
-      template: `modules/${MODULE_ID}/templates/environment-config.hbs`,
-      width: 680,
-      height: "auto",
-      closeOnSubmit: true,
-      submitOnChange: false,
       resizable: true
-    });
-  }
+    },
+    position: {
+      width: 680,
+      height: "auto"
+    },
+    form: {
+      handler: EnvironmentConfigApp.#onSubmit,
+      submitOnChange: false,
+      closeOnSubmit: true
+    },
+    actions: {
+      "environment-reset-defaults": EnvironmentConfigApp.#onResetDefaults,
+      "environment-add-custom": EnvironmentConfigApp.#onAddCustom
+    }
+  };
 
-  getData() {
+  static PARTS = {
+    body: {
+      template: `modules/${MODULE_ID}/templates/environment-config.hbs`,
+      root: true
+    }
+  };
+
+  async _prepareContext(options) {
     return {
       environments: getDefinitions()
     };
   }
 
-  activateListeners(html) {
-    super.activateListeners(html);
-
-    html.find("[data-action='environment-reset-defaults']").on("click", async event => {
-      event.preventDefault();
-      const ok = await Dialog.confirm({
-        title: "Réinitialiser",
-        content: "<p>Réinitialiser les conditions d’environnement par défaut ?</p>",
-        yes: () => true,
-        no: () => false,
-        defaultYes: false
-      });
-      if (!ok) return;
-
-      await setSetting(SETTING_ENVIRONMENTS, foundry.utils.deepClone(DEFAULT_ENVIRONMENTS));
-      await setSetting(SETTING_ENVIRONMENT_STATE, {});
-      ui.notifications.info("ENVIRONNEMENT | Conditions réinitialisées.");
-      rerender();
-      this.render(true);
+  static async #onResetDefaults(event, target) {
+    event.preventDefault();
+    const ok = await Dialog.confirm({
+      title: "Réinitialiser",
+      content: "<p>Réinitialiser les conditions d’environnement par défaut ?</p>",
+      yes: () => true,
+      no: () => false,
+      defaultYes: false
     });
+    if (!ok) return;
 
-    html.find("[data-action='environment-add-custom']").on("click", async event => {
-      event.preventDefault();
-      const defs = getDefinitions();
-      const id = `custom-${foundry.utils.randomID(8)}`;
-      defs.push({
-        id,
-        name: "Nouvel environnement",
-        description: "Description à compléter.",
-        icon: "fas fa-exclamation-triangle",
-        timerFormula: "",
-        videoOverlay: "",
-        videoOpacity: 70,
-        visible: true
-      });
-      await setSetting(SETTING_ENVIRONMENTS, defs);
-      this.render(true);
-      rerender();
-    });
+    await setSetting(SETTING_ENVIRONMENTS, foundry.utils.deepClone(DEFAULT_ENVIRONMENTS));
+    await setSetting(SETTING_ENVIRONMENT_STATE, {});
+    ui.notifications.info("ENVIRONNEMENT | Conditions réinitialisées.");
+    rerender();
+    this.render();
   }
 
-  async _updateObject(event, formData) {
-    const expanded = foundry.utils.expandObject(formData);
+  static async #onAddCustom(event, target) {
+    event.preventDefault();
+    const defs = getDefinitions();
+    const id = `custom-${foundry.utils.randomID(8)}`;
+    defs.push({
+      id,
+      name: "Nouvel environnement",
+      description: "Description à compléter.",
+      icon: "fas fa-exclamation-triangle",
+      timerFormula: "",
+      videoOverlay: "",
+      videoOpacity: 70,
+      visible: true
+    });
+    await setSetting(SETTING_ENVIRONMENTS, defs);
+    this.render();
+    rerender();
+  }
+
+  static async #onSubmit(event, form, formData) {
+    const expanded = foundry.utils.expandObject(formData.object);
     const raw = expanded.environments ?? {};
     const current = getDefinitions();
     const next = [];

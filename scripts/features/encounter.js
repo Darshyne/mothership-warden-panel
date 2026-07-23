@@ -982,7 +982,7 @@ async function getData() {
 }
 
 async function renderPanel(data) {
-  return renderTemplate(`modules/${MODULE_ID}/templates/panels/encounter-panel.hbs`, data);
+  return foundry.applications.handlebars.renderTemplate(`modules/${MODULE_ID}/templates/panels/encounter-panel.hbs`, data);
 }
 
 function registerHooks() {
